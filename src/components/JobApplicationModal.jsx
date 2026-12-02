@@ -46,12 +46,12 @@ export default function JobApplicationModal({ isOpen, onClose, targetJob }) {
     const message = 
 `*NEW JOB APPLICATION - PR IMMIGRATION*
 ━━━━━━━━━━━━━━━━━━━━
-📌 *Role Applied:* ${jobTitle}
-🇦🇪 *Location:* ${jobCountry}
-💰 *Salary Bracket:* ${jobSalary}
-👥 *Openings:* ${jobOpenings}
+• *Role Applied:* ${jobTitle}
+• *Location:* ${jobCountry}
+• *Salary Bracket:* ${jobSalary}
+• *Openings:* ${jobOpenings}
 ━━━━━━━━━━━━━━━━━━━━
-👤 *Candidate Details:*
+*Candidate Details:*
 • *Full Name:* ${formData.fullName}
 • *WhatsApp Number:* ${formData.phone}
 • *Email:* ${formData.email || 'Not provided'}

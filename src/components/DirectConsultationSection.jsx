@@ -1,5 +1,6 @@
 import React from 'react';
 import { Phone, Mail, MapPin, Clock, MessageSquare, ArrowRight, ShieldCheck } from 'lucide-react';
+import { companyInfo } from '../data/team';
 
 export default function DirectConsultationSection({ onOpenConsultation, onNavigatePage }) {
   return (
@@ -36,11 +37,11 @@ export default function DirectConsultationSection({ onOpenConsultation, onNaviga
               </button>
 
               <a
-                href="tel:+918595298801"
+                href="tel:+919652661237"
                 className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm px-6 py-3.5 rounded-full backdrop-blur-sm transition-all hover:-translate-y-0.5"
               >
                 <Phone className="w-4 h-4 text-sky-400" />
-                <span>Call Helpline (+91 8595298801)</span>
+                <span>Call Helpline (+91 96526 61237)</span>
               </a>
 
               <button
@@ -58,35 +59,35 @@ export default function DirectConsultationSection({ onOpenConsultation, onNaviga
         {/* 4 Official Office & Contact Information Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
-          {/* Card 1: Branch Office */}
+          {/* Card 1: Main Office */}
           <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
             <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 mb-4">
               <MapPin className="w-5 h-5" />
             </div>
             <div className="text-[11px] font-bold text-sky-600 uppercase tracking-wider mb-1">
-              Branch Office
+              Main Office
             </div>
             <h4 className="font-extrabold text-base text-[#0a1936] mb-2">
-              Noida, Uttar Pradesh
+              Ramachandrapuram, Beeramguda
             </h4>
-            <p className="text-xs text-slate-600 leading-relaxed font-normal">
-              B-17 BSI Business Park H160, Sector 63, Noida, UP - 201301
+            <p className="text-xs text-slate-600 leading-relaxed font-normal break-words">
+              {companyInfo.address}
             </p>
           </div>
 
-          {/* Card 2: Headquarters */}
+          {/* Card 2: Consultation Services */}
           <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
             <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 mb-4">
-              <MapPin className="w-5 h-5" />
+              <ShieldCheck className="w-5 h-5" />
             </div>
             <div className="text-[11px] font-bold text-sky-600 uppercase tracking-wider mb-1">
-              Headquarters
+              Consultancy Hub
             </div>
             <h4 className="font-extrabold text-base text-[#0a1936] mb-2">
-              Gopalganj, Bihar
+              Overseas Placements
             </h4>
             <p className="text-xs text-slate-600 leading-relaxed font-normal">
-              Sarupai Road Madar Khash, Vijayipur, Gopalganj, Bihar - 841508
+              Licensed recruitment desk, visa guidance &amp; direct employer demand letters.
             </p>
           </div>
 
@@ -103,19 +104,12 @@ export default function DirectConsultationSection({ onOpenConsultation, onNaviga
             </h4>
             <div className="space-y-1 text-xs text-slate-600 font-medium">
               <div>
-                <a href="tel:+918595298801" className="hover:text-sky-600 font-bold text-slate-800">
-                  +91 8595298801
+                <a href="tel:+919652661237" className="hover:text-sky-600 font-bold text-slate-800">
+                  +91 96526 61237
                 </a>
               </div>
-              <div>
-                <a href="tel:+917838480339" className="hover:text-sky-600">
-                  +91 7838480339
-                </a>
-              </div>
-              <div className="truncate">
-                <a href="mailto:mahalaxmiienterprisess@gmail.com" className="text-sky-600 hover:underline">
-                  mahalaxmiienterprisess@gmail.com
-                </a>
+              <div className="text-[11px] text-emerald-600 font-semibold">
+                WhatsApp Active &bull; Instant Response
               </div>
             </div>
           </div>
@@ -132,7 +126,7 @@ export default function DirectConsultationSection({ onOpenConsultation, onNaviga
               Standard Timings
             </h4>
             <div className="space-y-1 text-xs text-slate-600 leading-relaxed font-normal">
-              <div><strong>Mon – Sat:</strong> 9:00 AM – 7:00 PM</div>
+              <div><strong>Mon – Sat:</strong> 9:30 AM – 6:30 PM</div>
               <div className="text-amber-600 font-semibold">Sunday: Closed (Helpline Open)</div>
             </div>
           </div>

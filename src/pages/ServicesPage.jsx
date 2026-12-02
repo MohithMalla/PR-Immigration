@@ -12,7 +12,9 @@ import {
   ArrowRight,
   Building2,
   Clock,
-  PhoneCall
+  PhoneCall,
+  Landmark,
+  Lock
 } from 'lucide-react';
 
 export default function ServicesPage({ onOpenConsultation, onNavigateContact }) {
@@ -26,7 +28,6 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
   const pillars = [
     {
       icon: Globe2,
-      emoji: '🌍',
       title: 'Overseas Recruitment',
       subtitle: 'Connecting Indian Talent with Global Employers',
       description:
@@ -35,7 +36,6 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
     },
     {
       icon: FileCheck2,
-      emoji: '📋',
       title: 'Visa & Documentation',
       subtitle: '100% Embassy Legalization & Stamping',
       description:
@@ -44,7 +44,6 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
     },
     {
       icon: GraduationCap,
-      emoji: '🎓',
       title: 'Pre-Departure Training',
       subtitle: 'Prepared Candidates. Confident Starts.',
       description:
@@ -53,7 +52,6 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
     },
     {
       icon: Handshake,
-      emoji: '🤝',
       title: 'Employer Liaison',
       subtitle: 'Direct Access to Verified Corporate Partners',
       description:
@@ -62,7 +60,6 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
     },
     {
       icon: Stethoscope,
-      emoji: '🩺',
       title: 'Medical Fitness Testing',
       subtitle: 'Authorized GAMCA Center Coordination',
       description:
@@ -71,7 +68,6 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
     },
     {
       icon: MessageSquare,
-      emoji: '💬',
       title: 'Post-Placement Support',
       subtitle: 'We Stand by Candidates Throughout Their Tenure',
       description:
@@ -115,22 +111,22 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
 
   const trustPoints = [
     {
-      icon: '🏛️',
+      icon: Landmark,
       title: 'Govt. of India Licensed',
       desc: 'Ministry of External Affairs Approved'
     },
     {
-      icon: '✅',
+      icon: CheckCircle2,
       title: 'GAMCA Empanelled',
       desc: 'Pre-Employment Medical Clearance'
     },
     {
-      icon: '🔒',
+      icon: Lock,
       title: 'Zero Concealed Fees',
       desc: '100% Transparent Billing'
     },
     {
-      icon: '📞',
+      icon: PhoneCall,
       title: '24/7 Ongoing Helpline',
       desc: 'Worker Welfare & Assistance'
     }
@@ -197,15 +193,17 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {pillars.map((pillar) => (
+          {pillars.map((pillar) => {
+            const PillarIcon = pillar.icon;
+            return (
             <div
               key={pillar.title}
               className="bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl border border-slate-200 hover:border-sky-300 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                    {pillar.emoji}
+                  <div className="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-[#0088ff] group-hover:bg-[#0088ff] group-hover:text-white group-hover:scale-110 transition-all">
+                    <PillarIcon className="w-7 h-7" />
                   </div>
                   <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                     {pillar.badge}
@@ -233,7 +231,8 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -285,12 +284,16 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {trustPoints.map((tp) => (
+          {trustPoints.map((tp) => {
+            const TrustIcon = tp.icon;
+            return (
             <div
               key={tp.title}
               className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm text-center flex flex-col items-center hover:shadow-md transition-shadow"
             >
-              <div className="text-3xl mb-3">{tp.icon}</div>
+              <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-[#0088ff] mb-3">
+                <TrustIcon className="w-6 h-6" />
+              </div>
               <h3 className="font-bold text-base text-[#0a1936] mb-1">
                 {tp.title}
               </h3>
@@ -298,7 +301,8 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
                 {tp.desc}
               </p>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* CTA Strip */}

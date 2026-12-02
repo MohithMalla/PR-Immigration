@@ -96,7 +96,7 @@ export default function ServicesSection({ onOpenConsultation, onNavigatePage }) 
           </h2>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-            From initial talent acquisition to post-placement welfare abroad, <strong>Mahalaxmi Enterprises</strong> provides an ethical, transparent, and seamless lifecycle for both workers and international employers.
+            From initial talent acquisition to post-placement welfare abroad, <strong>PR Immigration</strong> provides an ethical, transparent, and seamless lifecycle for both workers and international employers.
           </p>
         </div>
 

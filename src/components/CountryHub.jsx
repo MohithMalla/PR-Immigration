@@ -49,9 +49,9 @@ export default function CountryHub({
           <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
             {[
               { id: 'all', label: 'All Destinations' },
-              { id: 'europe', label: '🇪🇺 Europe (Germany, Poland, Albania)' },
-              { id: 'middle-east', label: '🏜️ Gulf / Middle East (UAE, Saudi, Qatar, Kuwait, Oman)' },
-              { id: 'asia', label: '🇲🇾 Southeast Asia (Malaysia)' },
+              { id: 'europe', label: 'Europe (Germany, Poland, Albania)' },
+              { id: 'middle-east', label: 'Gulf / Middle East (UAE, Saudi, Qatar, Kuwait, Oman)' },
+              { id: 'asia', label: 'Southeast Asia (Malaysia)' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -105,7 +105,14 @@ export default function CountryHub({
 
                   {/* Bottom Country Title & Flag */}
                   <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2.5">
-                    <span className="text-3xl filter drop-shadow">{country.flag}</span>
+                    {country.flagImg && (
+                      <img
+                        src={country.flagImg}
+                        alt={`${country.name} Flag`}
+                        className="w-8 h-6 object-contain drop-shadow shrink-0"
+                        loading="lazy"
+                      />
+                    )}
                     <div className="text-white">
                       <h3 className="font-heading text-xl font-bold tracking-tight leading-tight">
                         {country.name}

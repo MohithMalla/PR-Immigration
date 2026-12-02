@@ -22,7 +22,7 @@ export default function OperationsGallery({ onOpenConsultation }) {
       badge: 'Training',
       badgeColor: 'bg-emerald-100 text-emerald-800',
       title: 'Pre-Departure Orientation & Safety Workshop',
-      subtitle: 'Noida Training Facility • Saudi Arabia Projects',
+      subtitle: 'Hyderabad Technical Facility • Saudi Arabia Projects',
       desc: 'Mandatory workplace safety compliance, gulf labor rights instruction, basic Arabic/English communication, and cultural acclimation.',
       meta: 'Riyadh & NEOM Mobilization',
       gradient: 'from-emerald-600 to-teal-800'

@@ -22,7 +22,7 @@ export default function Navbar({ onOpenConsultation, currentPage, onNavigatePage
     { name: 'About', page: 'about' },
     { name: 'Services', page: 'services' },
     { name: 'Jobs', page: 'jobs' },
-    { name: 'Team', page: 'team' },
+    { name: 'Our Team', page: 'team' },
     { name: 'Contact', page: 'contact' },
   ];
 

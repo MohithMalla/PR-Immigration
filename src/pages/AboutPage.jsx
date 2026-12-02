@@ -10,6 +10,7 @@ import {
   Clock,
   ArrowRight
 } from 'lucide-react';
+import { companyInfo, founderInfo } from '../data/team';
 
 export default function AboutPage({ onOpenConsultation }) {
   const milestones = [
@@ -62,7 +63,7 @@ export default function AboutPage({ onOpenConsultation }) {
               Ethical Recruitment with Zero Concealed Fees
             </h2>
             <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-              At <strong className="text-[#0a1936]">PR Immigration</strong>, we believe every candidate deserves genuine career mapping, authentic demand letters, and complete contractual transparency. Operating from our central office in Beeramguda, Hyderabad, our team has steered thousands of candidates safely through complex overseas employment regulations.
+              At <strong className="text-[#0a1936]">PR Immigration</strong>, we believe every candidate deserves genuine career mapping, authentic demand letters, and complete contractual transparency. Operating from our office at <strong className="text-[#0a1936]">{companyInfo.address}</strong>, our team guides candidates safely through overseas employment and immigration pathways.
             </p>
 
             <div className="space-y-3 pt-2">
@@ -99,6 +100,59 @@ export default function AboutPage({ onOpenConsultation }) {
                 <span>Book an In-Person Consultation</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Founder Spotlight */}
+        <div className="mt-16 sm:mt-20 pt-14 border-t border-slate-200">
+          <div className="bg-[#030c22] rounded-3xl overflow-hidden shadow-2xl border border-sky-900/60 text-white">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col items-center justify-center bg-[#06153a]">
+                <div className="w-48 sm:w-56 aspect-[4/5] rounded-2xl overflow-hidden border-4 border-white/15 shadow-xl bg-white">
+                  <img
+                    src={founderInfo.image}
+                    alt={`${founderInfo.name} - ${founderInfo.designation}`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-8 p-6 sm:p-10 flex flex-col gap-4">
+                <span className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>Leadership Profile</span>
+                </span>
+
+                <div>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-heading">
+                    {founderInfo.name}
+                  </h3>
+                  <p className="text-sm font-bold text-[#00d2ff] mt-0.5">
+                    {founderInfo.designation} &bull; {founderInfo.company}
+                  </p>
+                </div>
+
+                <p className="text-xs sm:text-sm font-bold text-amber-300 tracking-wide">
+                  &ldquo;{founderInfo.tagline}&rdquo;
+                </p>
+
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+                  {founderInfo.bio}
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  {founderInfo.skills.map((skill) => (
+                    <div
+                      key={skill}
+                      className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-semibold text-white"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span>{skill}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

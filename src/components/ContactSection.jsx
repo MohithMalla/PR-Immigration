@@ -168,11 +168,11 @@ export default function ContactSection({ initialCountry, initialService }) {
                     <span className="text-[11px] uppercase font-bold text-[#8A82B8] block">
                       Office Address
                     </span>
-                    <p className="text-sm sm:text-base font-semibold text-white mt-0.5">
-                      Beeramguda, Hyderabad,
+                    <p className="text-sm sm:text-base font-semibold text-white mt-0.5 leading-relaxed">
+                      Mallikarjun Nagar, Raghavendra Colony, Ramachandrapuram (BHEL Township), Beeramguda,
                     </p>
                     <p className="text-xs sm:text-sm text-[#D1CDE7]">
-                      Telangana, India
+                      Telangana 502032, India
                     </p>
                   </div>
                 </div>

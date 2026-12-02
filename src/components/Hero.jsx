@@ -52,10 +52,10 @@ export default function Hero({ onExploreServices, onOpenConsultation }) {
 
             {/* Tagline */}
             <div className="flex items-center gap-3">
-              <span className="text-[11px] sm:text-[13px] font-extrabold uppercase tracking-[0.25em] text-white/90 drop-shadow-sm">
-                DREAM &bull; PLAN &bull; IMMIGRATE
+              <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-white/95 drop-shadow-sm leading-snug">
+                YOUR FUTURE &bull; OUR COMMITMENT &bull; GLOBAL OPPORTUNITIES
               </span>
-              <div className="h-0.5 w-16 sm:w-24 bg-white/40 rounded-full flex-shrink-0" />
+              <div className="hidden sm:block h-0.5 w-14 lg:w-20 bg-white/40 rounded-full flex-shrink-0" />
             </div>
 
             {/* Main Heading */}

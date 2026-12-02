@@ -17,7 +17,7 @@ export default function TestimonialsSection() {
       badge: 'Verified Deployment',
       initials: 'AS',
       avatar: '/avatar-anjali.jpg',
-      quote: 'Mahalaxmi Enterprises made my dream of working abroad a reality. Their support was excellent throughout the documentation and embassy process!',
+      quote: 'PR Immigration made my dream of working abroad a reality. Their support was excellent throughout the documentation and embassy process!',
       rating: 5,
     },
     {

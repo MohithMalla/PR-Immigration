@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ArrowRight
 } from 'lucide-react';
+import { companyInfo } from '../data/team';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -48,12 +49,12 @@ export default function ContactPage() {
     const message =
 `*CONSULTATION REQUEST - PR IMMIGRATION*
 ━━━━━━━━━━━━━━━━━━━━
-👤 *Name:* ${formData.fullName}
-📞 *Phone/WhatsApp:* ${formData.phone}
-✉️ *Email:* ${formData.email || 'Not provided'}
-🎯 *Service Required:* ${formData.service}
-🌍 *Destination Country:* ${formData.country}
-📝 *Message:* ${formData.message || 'Please contact me for consultation.'}
+• *Name:* ${formData.fullName}
+• *Phone/WhatsApp:* ${formData.phone}
+• *Email:* ${formData.email || 'Not provided'}
+• *Service Required:* ${formData.service}
+• *Destination Country:* ${formData.country}
+• *Message:* ${formData.message || 'Please contact me for consultation.'}
 ━━━━━━━━━━━━━━━━━━━━
 _Sent via PR Immigration Contact Page_`;
 
@@ -84,14 +85,14 @@ _Sent via PR Immigration Contact Page_`;
     {
       icon: MapPin,
       label: 'Office Address',
-      value: 'Beeramguda, Hyderabad, Telangana',
-      href: 'https://maps.google.com',
+      value: companyInfo.address,
+      href: companyInfo.mapUrl,
       color: 'text-emerald-400'
     },
     {
       icon: Clock,
       label: 'Working Hours',
-      value: 'Mon–Sat: 9:00 AM – 7:00 PM',
+      value: companyInfo.hours,
       href: null,
       color: 'text-amber-400'
     }

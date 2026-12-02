@@ -67,7 +67,7 @@ export default function FloatingWhatsApp() {
                   PR Immigration
                 </p>
                 <p className="text-[#5F5F6B] text-[11px] leading-relaxed mt-0.5">
-                  👋 Hi! Need guidance with overseas jobs or immigration consultancy? Chat directly with our team!
+                  Hi! Need guidance with overseas jobs or immigration consultancy? Chat directly with our team!
                 </p>
 
                 <div className="flex items-center gap-1.5 mt-2">

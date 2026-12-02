@@ -5,6 +5,7 @@ import ServicesSection from '../components/ServicesSection';
 import CountriesSection from '../components/CountriesSection';
 import HomeJobsPreview from '../components/HomeJobsPreview';
 import TestimonialsSection from '../components/TestimonialsSection';
+import TeamSection from '../components/TeamSection';
 import OperationsGallery from '../components/OperationsGallery';
 import DirectConsultationSection from '../components/DirectConsultationSection';
 
@@ -48,7 +49,13 @@ export default function HomePage({ onOpenConsultation, onNavigatePage, onApplyJo
       {/* 6. Verified Success Stories - Trusted by Thousands of Placed Professionals */}
       <TestimonialsSection />
 
-      {/* 7. Field Operations & Milestone Glimpses - Deployment & Operations Gallery */}
+      {/* 7. Founder & Our Professional Team */}
+      <TeamSection
+        onNavigatePage={onNavigatePage}
+        onOpenConsultation={onOpenConsultation}
+      />
+
+      {/* 8. Field Operations & Milestone Glimpses - Deployment & Operations Gallery */}
       <OperationsGallery
         onOpenConsultation={onOpenConsultation}
       />

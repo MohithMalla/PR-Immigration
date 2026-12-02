@@ -2,7 +2,7 @@ export const countriesData = [
   {
     id: "germany",
     name: "Germany",
-    flag: "🇩🇪",
+    flagImg: "/flags/de.png",
     fullName: "Federal Republic of Germany",
     badge: "European Union",
     hiringStatus: "30+ Active Demands",
@@ -20,7 +20,7 @@ export const countriesData = [
   {
     id: "albania",
     name: "Albania",
-    flag: "🇦🇱",
+    flagImg: "/flags/al.png",
     fullName: "Republic of Albania",
     badge: "European Corridor",
     hiringStatus: "25+ Active Demands",
@@ -38,7 +38,7 @@ export const countriesData = [
   {
     id: "uae",
     name: "UAE",
-    flag: "🇦🇪",
+    flagImg: "/flags/ae.png",
     fullName: "United Arab Emirates",
     badge: "Middle East Hub",
     hiringStatus: "35+ Active Demands",
@@ -56,7 +56,7 @@ export const countriesData = [
   {
     id: "saudi-arabia",
     name: "Saudi Arabia",
-    flag: "🇸🇦",
+    flagImg: "/flags/sa.png",
     fullName: "Kingdom of Saudi Arabia",
     badge: "Vision 2030 Mega Projects",
     hiringStatus: "50+ Active Demands",
@@ -74,7 +74,7 @@ export const countriesData = [
   {
     id: "poland",
     name: "Poland",
-    flag: "🇵🇱",
+    flagImg: "/flags/pl.png",
     fullName: "Republic of Poland",
     badge: "Schengen Industrial Hub",
     hiringStatus: "20+ Active Demands",
@@ -92,7 +92,7 @@ export const countriesData = [
   {
     id: "qatar",
     name: "Qatar",
-    flag: "🇶🇦",
+    flagImg: "/flags/qa.png",
     fullName: "State of Qatar",
     badge: "GCC Energy & Tech",
     hiringStatus: "25+ Active Demands",
@@ -110,7 +110,7 @@ export const countriesData = [
   {
     id: "kuwait",
     name: "Kuwait",
-    flag: "🇰🇼",
+    flagImg: "/flags/kw.png",
     fullName: "State of Kuwait",
     badge: "Petroleum & Public Works",
     hiringStatus: "20+ Active Demands",
@@ -128,7 +128,7 @@ export const countriesData = [
   {
     id: "oman",
     name: "Oman",
-    flag: "🇴🇲",
+    flagImg: "/flags/om.png",
     fullName: "Sultanate of Oman",
     badge: "Logistics & Ports",
     hiringStatus: "15+ Active Demands",
@@ -146,7 +146,7 @@ export const countriesData = [
   {
     id: "malaysia",
     name: "Malaysia",
-    flag: "🇲🇾",
+    flagImg: "/flags/my.png",
     fullName: "Malaysia",
     badge: "Southeast Asian Tech Hub",
     hiringStatus: "18+ Active Demands",

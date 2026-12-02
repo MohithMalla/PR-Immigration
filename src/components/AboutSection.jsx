@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldCheck, Globe2, FileCheck2, Users, Award, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { founderInfo } from '../data/team';
 
 export default function AboutSection({ onOpenConsultation, onNavigatePage }) {
   const pillars = [
@@ -55,7 +56,7 @@ export default function AboutSection({ onOpenConsultation, onNavigatePage }) {
           </h2>
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-            <strong>Mahalaxmi Enterprises</strong> is a government-licensed overseas manpower consultancy dedicated to bridging Indian talent with leading global corporations. We champion candidate rights, transparent contracts, and verified job offers so your international journey is safe, legal, and prosperous.
+            <strong>PR Immigration</strong> is a government-licensed overseas manpower consultancy dedicated to bridging Indian talent with leading global corporations. We champion candidate rights, transparent contracts, and verified job offers so your international journey is safe, legal, and prosperous.
           </p>
         </div>
 
@@ -118,8 +119,22 @@ export default function AboutSection({ onOpenConsultation, onNavigatePage }) {
               </h3>
 
               <blockquote className="text-lg sm:text-2xl font-extrabold italic text-white leading-snug tracking-tight">
-                &ldquo;Uplifting Indian workforce potential into rewarding, legal, and life-changing international careers.&rdquo;
+                &ldquo;{founderInfo.tagline}&rdquo;
               </blockquote>
+
+              <div className="flex items-center gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-3.5 max-w-lg">
+                <img
+                  src={founderInfo.image}
+                  alt={founderInfo.name}
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover object-top border border-sky-400/40 shrink-0 bg-white"
+                  loading="lazy"
+                />
+                <div className="min-w-0">
+                  <div className="text-sm font-extrabold text-white truncate">{founderInfo.name}</div>
+                  <div className="text-xs font-semibold text-sky-300 truncate">{founderInfo.designation}</div>
+                  <div className="text-[11px] text-slate-300 truncate">{founderInfo.company}</div>
+                </div>
+              </div>
 
               <p className="text-sm text-slate-300 leading-relaxed font-normal max-w-xl">
                 We empower trade technicians, healthcare staff, and engineers with direct global employment, ethical salary structures, and comprehensive legal protection throughout their foreign assignment.

@@ -62,8 +62,12 @@ export default function JobsPage({ onApplyJob, onNavigateContact }) {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/15 self-start sm:self-auto">
-              <span className="text-2xl">🇦🇪</span>
+            <div className="flex items-center gap-2.5 bg-white/10 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/15 self-start sm:self-auto">
+              <img
+                src="/flags/ae.png"
+                alt="UAE Flag"
+                className="w-8 h-6 object-contain drop-shadow-sm shrink-0"
+              />
               <div className="text-left">
                 <div className="text-xs font-bold text-white">United Arab Emirates</div>
                 <div className="text-[11px] text-emerald-300">Active Demand Letters</div>
@@ -84,13 +88,13 @@ export default function JobsPage({ onApplyJob, onNavigateContact }) {
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search by trade (e.g. Welder, Ductman, Carpenter, Electrician)..."
+              placeholder="Search trade (e.g. Welder, Electrician)..."
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0088ff] focus:border-transparent text-slate-800 placeholder-slate-400"
             />
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -118,7 +122,11 @@ export default function JobsPage({ onApplyJob, onNavigateContact }) {
                 {/* Header: Flag, Country, Category */}
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
-                    <span>{job.flag}</span>
+                    <img
+                      src={job.flagImg || '/flags/ae.png'}
+                      alt={`${job.country} Flag`}
+                      className="w-5 h-3.5 object-contain shrink-0"
+                    />
                     <span>{job.country}</span>
                   </span>
 

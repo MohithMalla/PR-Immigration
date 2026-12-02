@@ -81,7 +81,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#020b1f] text-slate-800 flex flex-col font-sans selection:bg-[#0088ff] selection:text-white">
+    <div className="min-h-screen bg-[#020b1f] text-slate-800 flex flex-col font-sans selection:bg-[#0088ff] selection:text-white overflow-x-hidden">
       {/* Sticky Dark Navbar with active page indicator */}
       <Navbar
         onOpenConsultation={handleOpenConsultation}
