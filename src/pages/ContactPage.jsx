@@ -6,7 +6,8 @@ import {
   Clock,
   Send,
   CheckCircle2,
-  ArrowRight
+  ArrowRight,
+  ExternalLink
 } from 'lucide-react';
 import { companyInfo } from '../data/team';
 
@@ -119,7 +120,7 @@ _Sent via PR Immigration Contact Page_`;
           {/* Left: Contact Info Cards */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a1936] mb-2">Get in Touch</h2>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a1936] mb-2 font-heading">Get in Touch</h2>
               <p className="text-sm text-slate-600">
                 Fill the form or reach us directly. Our consultants respond within 2 hours on business days.
               </p>
@@ -178,7 +179,7 @@ _Sent via PR Immigration Contact Page_`;
           <div className="lg:col-span-7">
             <div className="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
               <div className="bg-[#030c22] px-5 py-4 sm:px-7 sm:py-5 text-white">
-                <h3 className="text-lg sm:text-xl font-extrabold">Free Consultation Request</h3>
+                <h3 className="text-lg sm:text-xl font-extrabold font-heading">Free Consultation Request</h3>
                 <p className="text-xs text-sky-300 mt-1">Our overseas employment officers will call you back within 2–4 hours.</p>
               </div>
 
@@ -288,6 +289,44 @@ _Sent via PR Immigration Contact Page_`;
                 </form>
               )}
             </div>
+          </div>
+        </div>
+
+        {/* Google Maps Location Card (Reference-inspired layout with consistent website typography & palette) */}
+        <div className="mt-12 sm:mt-16 bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+          <div className="px-5 py-5 sm:px-8 sm:py-6 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
+            <div className="min-w-0">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#0088ff] block mb-1">
+                FIND OUR LOCATION
+              </span>
+              <h2 className="text-lg sm:text-2xl font-extrabold text-[#0a1936] font-heading leading-snug break-words">
+                USB Square, 26, RC Puram Rd, Beeramguda
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Ushkebhavi, Hyderabad, Telangana 502032
+              </p>
+            </div>
+
+            <a
+              href={companyInfo.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#030c22] hover:bg-[#0088ff] text-white text-xs sm:text-sm font-bold shadow-md transition-colors shrink-0"
+            >
+              <span>Get Directions on Google Maps</span>
+              <ExternalLink className="w-4 h-4 shrink-0" />
+            </a>
+          </div>
+
+          <div className="relative w-full h-[320px] sm:h-[420px] bg-slate-100">
+            <iframe
+              title="PR Immigration Office Location - USB Square, Beeramguda, Hyderabad"
+              src="https://maps.google.com/maps?q=USB%20Square%2C%2026%2C%20RC%20Puram%20Rd%2C%20Ushkebhavi%2C%20Beeramguda%2C%20Hyderabad%2C%20Telangana%20502032&t=&z=17&ie=UTF8&iwloc=B&output=embed"
+              className="w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
       </div>

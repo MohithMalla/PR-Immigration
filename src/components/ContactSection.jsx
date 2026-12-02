@@ -169,10 +169,10 @@ export default function ContactSection({ initialCountry, initialService }) {
                       Office Address
                     </span>
                     <p className="text-sm sm:text-base font-semibold text-white mt-0.5 leading-relaxed">
-                      Mallikarjun Nagar, Raghavendra Colony, Ramachandrapuram (BHEL Township), Beeramguda,
+                      USB Square, 26, RC Puram Rd, Ushkebhavi, Beeramguda,
                     </p>
                     <p className="text-xs sm:text-sm text-[#D1CDE7]">
-                      Telangana 502032, India
+                      Hyderabad, Telangana 502032
                     </p>
                   </div>
                 </div>

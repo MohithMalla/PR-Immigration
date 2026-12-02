@@ -5,7 +5,6 @@ import {
   MapPin,
   Clock,
   GraduationCap,
-  Sparkles,
   Search,
   Filter,
   CheckCircle,

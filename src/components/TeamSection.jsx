@@ -11,7 +11,6 @@ import {
   TrendingUp,
   Users,
   Laptop,
-  Sparkles,
 } from 'lucide-react';
 import { companyInfo, founderInfo, teamMembers, coreSkills } from '../data/team';
 
@@ -76,7 +75,7 @@ export default function TeamSection({ onNavigatePage, onOpenConsultation }) {
             <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col gap-4">
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-600 mb-1">
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Award className="w-3.5 h-3.5" />
                   <span>Founder Spotlight</span>
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0a1936] font-heading">

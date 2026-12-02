@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { countriesData } from '../data/countries';
-import { ArrowRight, Check, Briefcase, MapPin, Sparkles, Building, ChevronRight } from 'lucide-react';
+import { ArrowRight, Check, Briefcase, MapPin, Globe2, MessageSquare, Building, ChevronRight } from 'lucide-react';
 
 export default function CountryHub({
   activeCountry,
@@ -31,7 +31,7 @@ export default function CountryHub({
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
           <div className="inline-flex items-center gap-2 bg-[#E8E6F3] text-[#322775] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3.5 border border-[#322775]/15">
-            <Sparkles className="w-3.5 h-3.5 text-[#322775]" />
+            <Globe2 className="w-3.5 h-3.5 text-[#322775]" />
             <span>International Employment Hub</span>
           </div>
 
@@ -188,7 +188,7 @@ export default function CountryHub({
                       title={`Consult for ${country.name}`}
                       className="p-2.5 rounded-xl border border-[#E3E1EC] hover:border-[#322775] hover:bg-[#F5F4FA] text-[#322775] transition-colors cursor-pointer"
                     >
-                      <Sparkles className="w-4 h-4" />
+                      <MessageSquare className="w-4 h-4" />
                     </button>
                   </div>
                 </div>

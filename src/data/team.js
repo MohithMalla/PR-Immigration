@@ -6,10 +6,9 @@ export const companyInfo = {
   whatsappNumber: '919652661237',
   email: 'info@primmigration.com',
   address:
-    'Mallikarjun Nagar, Raghavendra Colony, Ramachandrapuram (BHEL Township), Beeramguda, Telangana 502032, India',
-  shortAddress: 'Ramachandrapuram (BHEL Township), Beeramguda, Telangana 502032',
-  mapUrl:
-    'https://www.google.com/maps/search/?api=1&query=Mallikarjun+Nagar+Raghavendra+Colony+Ramachandrapuram+BHEL+Township+Beeramguda+Telangana+502032+India',
+    'USB Square, 26, RC Puram Rd, Ushkebhavi, Beeramguda, Hyderabad, Telangana 502032',
+  shortAddress: 'USB Square, Beeramguda, Hyderabad 502032',
+  mapUrl: 'https://maps.app.goo.gl/L4hwnvAGbjD8tLzp8?g_st=ac',
   hours: 'Mon – Sat: 9:30 AM – 6:30 PM',
 };
 

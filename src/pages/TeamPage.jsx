@@ -14,7 +14,6 @@ import {
   ArrowRight,
   MapPin,
   Phone,
-  Sparkles,
 } from 'lucide-react';
 import { companyInfo, founderInfo, teamMembers, coreSkills } from '../data/team';
 
@@ -81,7 +80,7 @@ export default function TeamPage({ onOpenConsultation }) {
               <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center gap-5">
                 <div>
                   <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#0088ff] mb-2">
-                    <Sparkles className="w-4 h-4" />
+                    <Award className="w-4 h-4" />
                     <span>Founder Message &amp; Profile</span>
                   </div>
                   <h2

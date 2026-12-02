@@ -60,20 +60,25 @@ export default function DirectConsultationSection({ onOpenConsultation, onNaviga
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
           {/* Card 1: Main Office */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
-            <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 mb-4">
+          <a
+            href={companyInfo.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white rounded-2xl p-6 border border-slate-200/90 hover:border-sky-300 shadow-sm hover:shadow-md transition-all block group"
+          >
+            <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 mb-4 group-hover:bg-sky-600 group-hover:text-white transition-colors">
               <MapPin className="w-5 h-5" />
             </div>
             <div className="text-[11px] font-bold text-sky-600 uppercase tracking-wider mb-1">
               Main Office
             </div>
-            <h4 className="font-extrabold text-base text-[#0a1936] mb-2">
-              Ramachandrapuram, Beeramguda
+            <h4 className="font-extrabold text-base text-[#0a1936] mb-2 font-heading group-hover:text-sky-600 transition-colors">
+              USB Square, Beeramguda
             </h4>
             <p className="text-xs text-slate-600 leading-relaxed font-normal break-words">
               {companyInfo.address}
             </p>
-          </div>
+          </a>
 
           {/* Card 2: Consultation Services */}
           <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">

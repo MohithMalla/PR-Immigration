@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Play, ShieldCheck, Globe2, Users2, Sparkles } from 'lucide-react';
+import { ArrowRight, Play, ShieldCheck, Globe2, Users2 } from 'lucide-react';
 
 const activeCountries = [
   { name: 'Albania', code: 'al', flag: '/flags/al.png' },
