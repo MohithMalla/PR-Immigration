@@ -25,8 +25,14 @@ export default function ContactPage() {
 
   const services = [
     'Overseas Job Recruitment',
-    'International Manpower Recruitment',
-    'Immigration Consultancy',
+    'Work Permits Services',
+    'Tourist & Visit Visa Services',
+    'Study Visa Services',
+    'Business Visa Invitations',
+    'Company Formations & Tax Services',
+    'Non-Lucrative & Digital Nomad Visas',
+    'Citizenship & Residency Programs',
+    'HR, Relocation & Travel Support',
     'Work Permit Guidance',
     'Visa Documentation Assistance',
     'Corporate Demand Letter / Employer Services'
@@ -321,7 +327,7 @@ _Sent via PR Immigration Contact Page_`;
           <div className="relative w-full h-[320px] sm:h-[420px] bg-slate-100">
             <iframe
               title="PR Immigration Office Location - USB Square, Beeramguda, Hyderabad"
-              src="https://maps.google.com/maps?q=USB%20Square%2C%2026%2C%20RC%20Puram%20Rd%2C%20Ushkebhavi%2C%20Beeramguda%2C%20Hyderabad%2C%20Telangana%20502032&t=&z=17&ie=UTF8&iwloc=B&output=embed"
+              src="https://maps.google.com/maps?q=USB%20Square%2C%2026%2C%20RC%20Puram%20Rd%2C%20Ushkebhavi%2C%20Beeramguda%2C%20Hyderabad%2C%20Telangana%20502032&t=&z=17&ie=UTF8&iwloc=&output=embed"
               className="w-full h-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

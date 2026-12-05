@@ -96,14 +96,14 @@ export default function TeamSection({ onNavigatePage, onOpenConsultation }) {
                 {founderInfo.bio}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                 {founderInfo.skills.map((skill) => (
                   <div
                     key={skill}
-                    className="flex items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-xs font-semibold text-[#0a1936]"
+                    className="flex items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#0a1936]"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#0088ff] shrink-0" />
-                    <span className="truncate">{skill}</span>
+                    <span>{skill}</span>
                   </div>
                 ))}
               </div>

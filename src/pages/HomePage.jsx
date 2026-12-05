@@ -9,7 +9,12 @@ import TeamSection from '../components/TeamSection';
 import OperationsGallery from '../components/OperationsGallery';
 import DirectConsultationSection from '../components/DirectConsultationSection';
 
-export default function HomePage({ onOpenConsultation, onNavigatePage, onApplyJob }) {
+export default function HomePage({
+  onOpenConsultation,
+  onNavigatePage,
+  onApplyJob,
+  onNavigateServiceCategory,
+}) {
   const handleExploreServices = () => {
     if (onNavigatePage) onNavigatePage('services');
   };
@@ -32,6 +37,7 @@ export default function HomePage({ onOpenConsultation, onNavigatePage, onApplyJo
       <ServicesSection
         onOpenConsultation={onOpenConsultation}
         onNavigatePage={onNavigatePage}
+        onNavigateServiceCategory={onNavigateServiceCategory}
       />
 
       {/* 4. Global Placement Network - Countries We Actively Recruit For */}

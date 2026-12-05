@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -8,19 +8,57 @@ import JobApplicationModal from './components/JobApplicationModal';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
 import JobsPage from './pages/JobsPage';
 import TeamPage from './pages/TeamPage';
 import ContactPage from './pages/ContactPage';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
+  const [selectedServiceSlug, setSelectedServiceSlug] = useState(null);
+  const [selectedServiceCategory, setSelectedServiceCategory] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTargetJob, setModalTargetJob] = useState(null);
   const [modalDefaultService, setModalDefaultService] = useState('Overseas Job Recruitment');
 
+  // Support hash URLs for individual service detail pages (e.g. #/services/poland-work-permit-with-job)
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash || '';
+      const serviceMatch = hash.match(/^#\/services\/([^/?#]+)/);
+      if (serviceMatch) {
+        setSelectedServiceSlug(decodeURIComponent(serviceMatch[1]));
+        setCurrentPage('service-detail');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
   const navigate = (page) => {
     setCurrentPage(page);
+    if (page !== 'service-detail' && window.location.hash.startsWith('#/services/')) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectService = (slug) => {
+    setSelectedServiceSlug(slug);
+    setCurrentPage('service-detail');
+    window.location.hash = `#/services/${encodeURIComponent(slug)}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigateServiceCategory = (categoryId) => {
+    setSelectedServiceCategory(categoryId);
+    navigate('services');
+    setTimeout(() => {
+      const el = document.getElementById('global-visa-catalog');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
   };
 
   const handleOpenConsultation = (options = {}) => {
@@ -47,6 +85,7 @@ export default function App() {
             onOpenConsultation={handleOpenConsultation}
             onNavigatePage={navigate}
             onApplyJob={handleApplyJob}
+            onNavigateServiceCategory={handleNavigateServiceCategory}
           />
         );
       case 'about':
@@ -56,6 +95,17 @@ export default function App() {
           <ServicesPage
             onOpenConsultation={handleOpenConsultation}
             onNavigateContact={handleNavigateContact}
+            onSelectService={handleSelectService}
+            initialCategoryId={selectedServiceCategory}
+          />
+        );
+      case 'service-detail':
+        return (
+          <ServiceDetailPage
+            slug={selectedServiceSlug}
+            onSelectService={handleSelectService}
+            onNavigatePage={navigate}
+            onOpenConsultation={handleOpenConsultation}
           />
         );
       case 'jobs':
@@ -75,6 +125,7 @@ export default function App() {
             onOpenConsultation={handleOpenConsultation}
             onNavigatePage={navigate}
             onApplyJob={handleApplyJob}
+            onNavigateServiceCategory={handleNavigateServiceCategory}
           />
         );
     }
@@ -85,7 +136,7 @@ export default function App() {
       {/* Sticky Dark Navbar with active page indicator */}
       <Navbar
         onOpenConsultation={handleOpenConsultation}
-        currentPage={currentPage}
+        currentPage={currentPage === 'service-detail' ? 'services' : currentPage}
         onNavigatePage={navigate}
       />
 

@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { X, ArrowRight, Upload, CheckCircle2 } from 'lucide-react';
 
-export default function JobApplicationModal({ isOpen, onClose, targetJob }) {
+export default function JobApplicationModal({ isOpen, onClose, targetJob, defaultService }) {
   if (!isOpen) return null;
+
+  const isJobApplication = Boolean(targetJob);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -37,13 +39,14 @@ export default function JobApplicationModal({ isOpen, onClose, targetJob }) {
 
     setSubmitting(true);
 
-    const jobTitle = targetJob?.title || 'Skilled Trade Professional';
-    const jobSalary = targetJob?.salary || '1400-1600 AED';
-    const jobCountry = targetJob?.country || 'UAE';
-    const jobOpenings = targetJob?.openings || '20 Vacancies';
+    let message = '';
+    if (isJobApplication) {
+      const jobTitle = targetJob.title || 'Skilled Trade Professional';
+      const jobSalary = targetJob.salary || 'As per company standards';
+      const jobCountry = targetJob.country || 'UAE';
+      const jobOpenings = targetJob.openings || 'Multiple Vacancies';
 
-    // Format WhatsApp message
-    const message = 
+      message =
 `*NEW JOB APPLICATION - PR IMMIGRATION*
 ━━━━━━━━━━━━━━━━━━━━
 • *Role Applied:* ${jobTitle}
@@ -60,6 +63,23 @@ export default function JobApplicationModal({ isOpen, onClose, targetJob }) {
 ${formData.resumeFileName ? `• *Resume Attached:* ${formData.resumeFileName}` : ''}
 ━━━━━━━━━━━━━━━━━━━━
 _Submitted directly via PR Immigration Web Portal_`;
+    } else {
+      const serviceName = defaultService || 'Overseas Recruitment & Immigration Consultation';
+      message =
+`*CONSULTATION REQUEST - PR IMMIGRATION*
+━━━━━━━━━━━━━━━━━━━━
+• *Service Requested:* ${serviceName}
+━━━━━━━━━━━━━━━━━━━━
+*Client Details:*
+• *Full Name:* ${formData.fullName}
+• *WhatsApp Number:* ${formData.phone}
+• *Email:* ${formData.email || 'Not provided'}
+• *Experience / Profile:* ${formData.experience || 'Not specified'}
+• *Message / Goals:* ${formData.notes || 'Please contact me regarding this service.'}
+${formData.resumeFileName ? `• *Document Attached:* ${formData.resumeFileName}` : ''}
+━━━━━━━━━━━━━━━━━━━━
+_Submitted directly via PR Immigration Web Portal_`;
+    }
 
     const whatsappUrl = `https://wa.me/919652661237?text=${encodeURIComponent(message)}`;
 
@@ -74,9 +94,12 @@ _Submitted directly via PR Immigration Web Portal_`;
     }, 400);
   };
 
-  const title = targetJob?.title || 'Welder';
-  const salary = targetJob?.salary || '1400-1600 AED';
-  const openings = targetJob?.openings || '20 openings';
+  const title = isJobApplication
+    ? targetJob.title
+    : defaultService || 'Book a Consultation';
+  const country = isJobApplication ? targetJob.country || 'UAE' : null;
+  const salary = isJobApplication ? targetJob.salary : null;
+  const openings = isJobApplication ? targetJob.openings : null;
 
   return (
     <div
@@ -95,21 +118,27 @@ _Submitted directly via PR Immigration Web Portal_`;
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0 pr-1">
               <div className="text-[10px] font-bold tracking-widest text-[#9d8ff7] uppercase leading-none mb-1">
-                DIRECT APPLICATION
+                {isJobApplication ? 'DIRECT APPLICATION' : 'CONSULTATION REQUEST'}
               </div>
               <div className="flex items-center gap-1.5 flex-wrap">
-                <h2 className="text-base sm:text-lg font-bold text-white leading-tight truncate">
+                <h2 className="text-base sm:text-lg font-bold text-white leading-tight break-words">
                   {title}
                 </h2>
-                <span className="text-[11px] text-slate-300 shrink-0">
-                  • UAE
-                </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
-                  {salary}
-                </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/10 text-slate-200 border border-white/15 shrink-0">
-                  {openings}
-                </span>
+                {country && (
+                  <span className="text-[11px] text-slate-300 shrink-0">
+                    • {country}
+                  </span>
+                )}
+                {salary && (
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
+                    {salary}
+                  </span>
+                )}
+                {openings && (
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/10 text-slate-200 border border-white/15 shrink-0">
+                    {openings}
+                  </span>
+                )}
               </div>
             </div>
 
@@ -127,9 +156,11 @@ _Submitted directly via PR Immigration Web Portal_`;
         {success ? (
           <div className="p-6 text-center flex flex-col items-center justify-center">
             <CheckCircle2 className="w-10 h-10 text-emerald-500 mb-2 animate-bounce" />
-            <h3 className="text-base font-bold text-[#0a1936] mb-1">Application Prepared!</h3>
+            <h3 className="text-base font-bold text-[#0a1936] mb-1">
+              {isJobApplication ? 'Application Prepared!' : 'Consultation Prepared!'}
+            </h3>
             <p className="text-xs text-slate-500">
-              Redirecting to WhatsApp to send your application to our recruitment desk...
+              Redirecting to WhatsApp to connect you with our consultancy desk...
             </p>
           </div>
         ) : (
@@ -146,7 +177,7 @@ _Submitted directly via PR Immigration Web Portal_`;
                   required
                   value={formData.fullName}
                   onChange={handleChange}
-                  placeholder="Candidate name"
+                  placeholder={isJobApplication ? 'Candidate name' : 'Your full name'}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#322775] focus:border-transparent transition"
                 />
               </div>
@@ -201,22 +232,28 @@ _Submitted directly via PR Immigration Web Portal_`;
             {/* Row 3: Candidate Note / Qualifications */}
             <div>
               <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-700 mb-0.5">
-                QUALIFICATIONS / TRADE NOTE
+                {isJobApplication ? 'QUALIFICATIONS / TRADE NOTE' : 'MESSAGE / CONSULTATION GOALS'}
               </label>
               <textarea
                 name="notes"
                 rows="2"
                 value={formData.notes}
                 onChange={handleChange}
-                placeholder="Key trade skills, certifications, availability..."
+                placeholder={
+                  isJobApplication
+                    ? 'Key trade skills, certifications, availability...'
+                    : 'Share your questions, timeline, or preferred country...'
+                }
                 className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#322775] focus:border-transparent transition resize-none leading-snug"
               />
             </div>
 
-            {/* Row 4: Attach Resume */}
+            {/* Row 4: Attach Resume / Document */}
             <div>
               <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-700 mb-0.5">
-                ATTACH RESUME (PDF / WORD &lt; 500KB)
+                {isJobApplication
+                  ? 'ATTACH RESUME (PDF / WORD < 500KB)'
+                  : 'ATTACH CV / DOCUMENT (OPTIONAL)'}
               </label>
               <div className="flex items-center gap-2">
                 <label className="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-slate-300 border border-slate-300 text-[11px] font-semibold text-slate-700 transition shrink-0">
@@ -250,7 +287,13 @@ _Submitted directly via PR Immigration Web Portal_`;
                 disabled={submitting}
                 className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#261c56] hover:bg-[#342775] active:bg-[#1b143f] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all whitespace-nowrap"
               >
-                <span>{submitting ? 'Connecting...' : 'Submit Application'}</span>
+                <span>
+                  {submitting
+                    ? 'Connecting...'
+                    : isJobApplication
+                    ? 'Submit Application'
+                    : 'Request Consultation'}
+                </span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

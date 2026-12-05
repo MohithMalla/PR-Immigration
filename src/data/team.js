@@ -56,6 +56,22 @@ export const teamMembers = [
   },
   {
     id: 3,
+    name: 'M Balraj',
+    designation: 'HR Manager',
+    skills: [
+      'Staff recruitment and selection',
+      'Employee onboarding',
+      'Attendance and leave management',
+      'Payroll coordination',
+      'Employee discipline',
+      'Performance reviews',
+      'Content creation',
+      'Social media management',
+      'Digital marketing',
+    ],
+  },
+  {
+    id: 4,
     name: 'Deepak Kumar',
     designation: 'Visa Expert & Social Media Marketing',
     skills: [
@@ -66,7 +82,7 @@ export const teamMembers = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     name: 'H Moses',
     designation: 'Immigration Consultant',
     skills: [
@@ -77,7 +93,7 @@ export const teamMembers = [
     ],
   },
   {
-    id: 5,
+    id: 6,
     name: 'Mahesh',
     designation: 'Client Relationship Manager',
     skills: [
@@ -88,7 +104,7 @@ export const teamMembers = [
     ],
   },
   {
-    id: 6,
+    id: 7,
     name: 'Naresh',
     designation: 'Digital Marketing Manager',
     skills: [
@@ -99,7 +115,7 @@ export const teamMembers = [
     ],
   },
   {
-    id: 7,
+    id: 8,
     name: 'Robert',
     designation: 'Social Media Manager',
     skills: [

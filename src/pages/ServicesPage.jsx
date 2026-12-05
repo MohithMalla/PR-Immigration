@@ -16,8 +16,14 @@ import {
   Landmark,
   Lock
 } from 'lucide-react';
+import GlobalServicesCatalog from '../components/GlobalServicesCatalog';
 
-export default function ServicesPage({ onOpenConsultation, onNavigateContact }) {
+export default function ServicesPage({
+  onOpenConsultation,
+  onNavigateContact,
+  onSelectService,
+  initialCategoryId,
+}) {
   const stats = [
     { value: '18+', label: 'Years of Trust' },
     { value: '2000+', label: 'Successful Placements' },
@@ -236,8 +242,15 @@ export default function ServicesPage({ onOpenConsultation, onNavigateContact }) 
         </div>
       </div>
 
+      {/* GLOBAL VISA, WORK PERMIT & RELOCATION CATALOG */}
+      <GlobalServicesCatalog
+        onOpenConsultation={onOpenConsultation}
+        onSelectService={onSelectService}
+        initialCategoryId={initialCategoryId}
+      />
+
       {/* TRANSPARENT METHODOLOGY: Your Deployment in Six Clear Steps */}
-      <div className="bg-[#f8fafc] py-16 sm:py-20 border-y border-slate-200">
+      <div className="bg-white py-16 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold text-[#0088ff] uppercase tracking-widest block mb-2">

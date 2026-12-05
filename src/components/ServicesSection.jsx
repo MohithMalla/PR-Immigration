@@ -1,7 +1,39 @@
 import React from 'react';
-import { Plane, FileCheck, GraduationCap, Handshake, Stethoscope, MessageSquare, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import {
+  Plane,
+  FileCheck,
+  GraduationCap,
+  Handshake,
+  Stethoscope,
+  MessageSquare,
+  ArrowRight,
+  ShieldCheck,
+  CheckCircle2,
+  Briefcase,
+  FileCheck2,
+  Building2,
+  Laptop,
+  Landmark,
+  Globe2
+} from 'lucide-react';
+import { serviceCategories } from '../data/globalServices';
 
-export default function ServicesSection({ onOpenConsultation, onNavigatePage }) {
+const categoryIconMap = {
+  Briefcase,
+  Plane,
+  GraduationCap,
+  FileCheck2,
+  Building2,
+  Laptop,
+  Landmark,
+  Globe2,
+};
+
+export default function ServicesSection({
+  onOpenConsultation,
+  onNavigatePage,
+  onNavigateServiceCategory,
+}) {
   const services = [
     {
       id: 'overseas-recruitment',
@@ -168,6 +200,91 @@ export default function ServicesSection({ onOpenConsultation, onNavigatePage }) 
               </div>
             );
           })}
+        </div>
+
+        {/* Global Visa & Relocation Categories Overview */}
+        <div className="mb-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+            <div>
+              <span className="text-xs font-bold text-sky-600 uppercase tracking-widest block mb-1">
+                EXPANDED GLOBAL PROGRAMS
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0a1936] font-heading">
+                Visa, Work Permit &amp; Relocation Categories
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigatePage && onNavigatePage('services')}
+              className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0088ff] hover:text-[#0066cc] transition-colors cursor-pointer"
+            >
+              <span>Browse All 70+ Country Programs</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {serviceCategories.map((cat) => {
+              const CatIcon = categoryIconMap[cat.icon] || Briefcase;
+              return (
+                <div
+                  key={cat.id}
+                  className="bg-white rounded-2xl p-5 border border-slate-200/90 hover:border-sky-300 shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-[#0088ff] group-hover:bg-[#0088ff] group-hover:text-white transition-colors">
+                        <CatIcon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                        {cat.badge}
+                      </span>
+                    </div>
+                    <h4 className="font-extrabold text-base text-[#0a1936] group-hover:text-[#0088ff] transition-colors font-heading mb-1.5">
+                      {cat.title}
+                    </h4>
+                    {cat.previewFlags && cat.previewFlags.length > 0 && (
+                      <div className="flex items-center gap-1.5 mb-2.5">
+                        {cat.previewFlags.map((flagSrc, idx) => (
+                          <img
+                            key={`${cat.id}-flag-${idx}`}
+                            src={flagSrc}
+                            alt={`${cat.title} flag`}
+                            className="w-5 h-3.5 rounded-[2px] object-cover border border-slate-200 shadow-sm"
+                            loading="lazy"
+                          />
+                        ))}
+                      </div>
+                    )}
+                    <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                      {cat.shortDesc}
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onNavigateServiceCategory
+                          ? onNavigateServiceCategory(cat.id)
+                          : onNavigatePage && onNavigatePage('services')
+                      }
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#0088ff] hover:underline cursor-pointer"
+                    >
+                      <span>View Options</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onOpenConsultation && onOpenConsultation({ service: cat.title })}
+                      className="text-[11px] font-bold text-slate-500 hover:text-[#0088ff] cursor-pointer"
+                    >
+                      Inquire
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* Customized Overseas Manpower Solutions Banner */}
